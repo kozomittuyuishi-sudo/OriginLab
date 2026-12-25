@@ -1,0 +1,1 @@
+{"$message_type":"unused_extern","lint_level":"force-warn","unused_extern_names":["ades_adapter_sqlite","ades_domain","ades_ports","chrono","hex","serde_json","sha2"]}

@@ -1,0 +1,9 @@
+[package]
+name = "ades-ports"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+ades-domain = { path = "../ades-domain" }
+serde = { workspace = true }
+serde_json = { workspace = true }

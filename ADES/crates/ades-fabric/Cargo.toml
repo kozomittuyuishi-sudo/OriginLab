@@ -1,0 +1,9 @@
+[package]
+name = "ades-fabric"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+ades-domain = { path = "../ades-domain" }
+ades-ports = { path = "../ades-ports" }
+ades-adapter-sqlite = { path = "../ades-adapter-sqlite" }

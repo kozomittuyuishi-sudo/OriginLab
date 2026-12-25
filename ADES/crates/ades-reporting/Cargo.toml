@@ -1,0 +1,8 @@
+[package]
+name = "ades-reporting"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+ades-domain = { path = "../ades-domain" }
+serde_json = { workspace = true }

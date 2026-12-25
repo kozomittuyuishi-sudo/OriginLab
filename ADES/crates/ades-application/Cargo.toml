@@ -1,0 +1,20 @@
+[package]
+name = "ades-application"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+ades-domain = { path = "../ades-domain" }
+ades-ports = { path = "../ades-ports" }
+ades-policy = { path = "../ades-policy" }
+ades-reasoning = { path = "../ades-reasoning" }
+ades-reporting = { path = "../ades-reporting" }
+ades-fabric = { path = "../ades-fabric" }
+ades-knowledge = { path = "../ades-knowledge" }
+ades-audit = { path = "../ades-audit" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+hex = { workspace = true }
+chrono = { workspace = true }
+uuid = { workspace = true }

@@ -1,0 +1,13 @@
+[package]
+name = "ades-cli"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+ades-application = { path = "../ades-application" }
+ades-domain = { path = "../ades-domain" }
+ades-knowledge = { path = "../ades-knowledge" }
+serde_json = { workspace = true }
+
+[dev-dependencies]
+tempfile = "3"

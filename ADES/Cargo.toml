@@ -1,0 +1,26 @@
+[workspace]
+members = [
+    "crates/ades-domain",
+    "crates/ades-ports",
+    "crates/ades-policy",
+    "crates/ades-reasoning",
+    "crates/ades-reporting",
+    "crates/ades-application",
+    "crates/ades-fabric",
+    "crates/ades-adapter-sqlite",
+    "crates/ades-knowledge",
+    "crates/ades-audit",
+    "crates/ades-cli",
+]
+resolver = "2"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+thiserror = "1"
+uuid = { version = "1", features = ["v4"] }
+chrono = { version = "0.4", features = ["clock"] }
+rusqlite = { version = "0.32", features = ["bundled"] }
+tempfile = "3"
+hex = "0.4"
