@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JARVIS Arc-Reactor Live Wallpaper (15s)</title>
+    <style>
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #06070a;
+        color: #e5e0dc;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      }
+      #comp-canvas {
+        width: 100vw;
+        height: 100vh;
+        object-fit: cover;
+        display: block;
+      }
+      .rec-bar {
+        position: fixed;
+        top: 16px;
+        left: 16px;
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 14px;
+        border-radius: 8px;
+        border: 1px solid rgba(146, 148, 155, 0.25);
+        background: rgba(9, 10, 14, 0.8);
+        backdrop-filter: blur(10px);
+        font-size: 11px;
+      }
+      .rec-bar button {
+        padding: 6px 12px;
+        border-radius: 5px;
+        border: 1px solid #85283b;
+        background: rgba(82, 21, 34, 0.72);
+        color: #e5e0dc;
+        font: inherit;
+        cursor: pointer;
+      }
+      .rec-bar button:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="comp-canvas" width="1920" height="1080"></canvas>
+    <div class="rec-bar">
+      <button id="rec-btn">Record 15s Wallpaper (.webm)</button>
+      <span id="rec-status">Ready · 1920×1080 · 15s</span>
+    </div>
+    <script type="module" src="./wallpaper.ts"></script>
+  </body>
+</html>

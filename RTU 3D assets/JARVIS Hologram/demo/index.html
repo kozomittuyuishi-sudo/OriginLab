@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JARVIS Hologram — OriginLab Standalone Demo</title>
+    <style>
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #090a0e;
+        color: #e5e0dc;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      }
+      #canvas-host {
+        position: fixed;
+        inset: 0;
+      }
+      .hud {
+        position: fixed;
+        top: 16px;
+        left: 16px;
+        z-index: 10;
+        padding: 12px 14px;
+        border-radius: 8px;
+        border: 1px solid rgba(146, 148, 155, 0.22);
+        background: rgba(9, 10, 14, 0.78);
+        backdrop-filter: blur(12px);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        width: 240px;
+        font-size: 11px;
+      }
+      .hud strong {
+        letter-spacing: 0.12em;
+        font-size: 10px;
+        color: #e5e0dc;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .row label {
+        color: #a9a5a5;
+        font-size: 10px;
+      }
+      .row input[type="range"] {
+        width: 115px;
+        accent-color: #85283b;
+      }
+      .btns {
+        display: flex;
+        gap: 6px;
+      }
+      .btns button {
+        flex: 1;
+        padding: 5px 6px;
+        border-radius: 4px;
+        border: 1px solid rgba(146, 148, 155, 0.24);
+        background: rgba(23, 25, 31, 0.8);
+        color: #e5e0dc;
+        font: 10px inherit;
+        cursor: pointer;
+      }
+      .btns button.is-active {
+        border-color: #85283b;
+        background: rgba(82, 21, 34, 0.65);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="canvas-host"></div>
+    <div class="hud">
+      <strong>ORIGINLAB · JARVIS HOLOGRAM</strong>
+      <div class="btns" id="mode-btns">
+        <button data-mode="cycle" class="is-active">Cycle</button>
+        <button data-mode="blue">Blue</button>
+        <button data-mode="red">Crimson</button>
+      </div>
+      <div class="row">
+        <label for="opacity">Opacity</label>
+        <input id="opacity" type="range" min="0.1" max="1" step="0.05" value="1" />
+      </div>
+      <div class="row">
+        <label for="glow">Glow</label>
+        <input id="glow" type="range" min="0.1" max="1.5" step="0.05" value="1" />
+      </div>
+      <div class="row">
+        <label for="scale">Scale</label>
+        <input id="scale" type="range" min="0.5" max="1.8" step="0.05" value="1" />
+      </div>
+      <div class="row">
+        <label for="speed">Speed</label>
+        <input id="speed" type="range" min="0" max="2.5" step="0.1" value="1" />
+      </div>
+    </div>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
