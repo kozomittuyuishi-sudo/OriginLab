@@ -1,0 +1,240 @@
+html, body, #root {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  background: #040a12;
+  font-family: Arial, sans-serif;
+}
+
+.standalone-shell {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at center, rgba(15, 25, 40, 0.9), rgba(4, 10, 18, 1) 62%);
+}
+
+.orbital-clock {
+  position: relative;
+  width: 440px;
+  height: 440px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  flex-shrink: 0;
+  pointer-events: none;
+  background: transparent;
+  isolation: isolate;
+}
+
+.clock-scale {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.clock-number {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: rgba(200, 225, 255, 0.45);
+  pointer-events: none;
+  user-select: none;
+  text-shadow: 0 0 4px rgba(210, 225, 255, 0.35);
+}
+
+.clock-scale--hour .clock-number {
+  color: rgba(238, 245, 255, 0.95);
+  font-size: 12.5px;
+  text-shadow: 0 0 4px rgba(210, 225, 255, 0.35);
+}
+
+.clock-scale--minute .clock-number {
+  color: rgba(196, 222, 255, 0.72);
+  font-size: 9.5px;
+  text-shadow: 0 0 4px rgba(168, 198, 255, 0.18);
+}
+
+.clock-scale--second .clock-number {
+  color: rgba(147, 185, 255, 0.45);
+  font-size: 6px;
+  text-shadow: 0 0 3px rgba(109, 152, 255, 0.12);
+}
+
+.clock-dot {
+  position: absolute;
+  width: 3.5px;
+  height: 3.5px;
+  border-radius: 50%;
+  background: rgba(165, 215, 255, 0.4);
+  box-shadow: 0 0 5px rgba(105, 185, 255, 0.22);
+  opacity: 0.38;
+}
+
+.clock-orbit {
+  position: absolute;
+  width: 490px;
+  height: 490px;
+  border-radius: 50%;
+  border: 1px solid rgba(110, 150, 210, 0.28);
+  box-shadow:
+    0 0 20px rgba(70, 135, 205, 0.07),
+    inset 0 0 20px rgba(70, 135, 205, 0.04);
+  animation: orbitBreath 7s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.clock-comet {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  top: -4px;
+  left: 50%;
+  margin-left: -4px;
+  border-radius: 50%;
+  background: #a8e0ff;
+  box-shadow:
+    0 0 5px #a8e0ff,
+    0 0 14px rgba(110, 195, 255, 0.90),
+    0 0 28px rgba(80, 155, 255, 0.60);
+  transform-origin: 50% 245px;
+  animation: cometOrbit 14s linear infinite;
+}
+
+.clock-comet::after {
+  content: '';
+  position: absolute;
+  width: 50px;
+  height: 2px;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: linear-gradient(to left, rgba(155, 220, 255, 0.70), transparent);
+  filter: blur(1px);
+}
+
+.clock-beams {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.clock-beam {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 2px;
+  transform-origin: bottom center;
+  transform: translate(-50%, -100%);
+  border-radius: 999px;
+}
+
+.clock-beam--hour {
+  height: 120px;
+  background: linear-gradient(
+    to top,
+    rgba(210, 235, 255, 1.00) 0%,
+    rgba(140, 205, 255, 0.65) 55%,
+    transparent 100%
+  );
+  box-shadow:
+    0 0 10px rgba(150, 215, 255, 0.88),
+    0 0 24px rgba(90, 170, 255, 0.42);
+  opacity: 1;
+}
+
+.clock-beam--minute {
+  height: 176px;
+  background: linear-gradient(
+    to top,
+    rgba(175, 215, 255, 0.85) 0%,
+    rgba(100, 175, 255, 0.45) 55%,
+    transparent 100%
+  );
+  box-shadow:
+    0 0 7px rgba(125, 200, 255, 0.72),
+    0 0 18px rgba(70, 145, 255, 0.30);
+  opacity: 0.78;
+}
+
+.clock-beam--second {
+  height: 226px;
+  background: linear-gradient(
+    to top,
+    rgba(165, 210, 255, 0.80) 0%,
+    rgba(95, 168, 255, 0.40) 55%,
+    transparent 100%
+  );
+  box-shadow:
+    0 0 6px rgba(115, 190, 255, 0.64),
+    0 0 16px rgba(65, 135, 255, 0.26);
+  opacity: 0.62;
+}
+
+.clock-core-glow {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(
+    circle,
+    rgba(105, 165, 230, 0.22) 0%,
+    rgba(70, 120, 190, 0.14) 30%,
+    rgba(22, 42, 68, 0.10) 52%,
+    transparent 75%
+  );
+  box-shadow:
+    0 0 26px rgba(76, 128, 200, 0.18),
+    0 0 56px rgba(42, 82, 150, 0.10);
+  animation: corePulse 4.5s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.clock-core {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 34% 28%,
+    rgba(24, 24, 32, 0.90),
+    #010206 70%
+  );
+  box-shadow:
+    inset 0 0 18px rgba(0, 0, 0, 1.00),
+    0 0 12px rgba(72, 116, 190, 0.18),
+    0 0 0 1px rgba(93, 122, 175, 0.32);
+}
+
+@keyframes cometOrbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes corePulse {
+  0%, 100% { transform: scale(0.95); opacity: 0.72; }
+  50% { transform: scale(1.06); opacity: 1.00; }
+}
+
+@keyframes orbitBreath {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1.00; }
+}

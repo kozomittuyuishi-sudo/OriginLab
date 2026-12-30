@@ -18,7 +18,7 @@
       #comp-canvas {
         width: 100vw;
         height: 100vh;
-        object-fit: cover;
+        object-fit: contain;
         display: block;
       }
       .rec-bar {
@@ -52,10 +52,10 @@
     </style>
   </head>
   <body>
-    <canvas id="comp-canvas" width="1920" height="1080"></canvas>
+    <canvas id="comp-canvas" width="3840" height="2160"></canvas>
     <div class="rec-bar">
-      <button id="rec-btn">Record 15s Wallpaper (.webm)</button>
-      <span id="rec-status">Ready · 1920×1080 · 15s</span>
+      <button id="rec-btn">Record 20s 4K 60fps (.webm)</button>
+      <span id="rec-status">Ready · 3840×2160 (4K) · 60 FPS · 20s Exact Alignment</span>
     </div>
     <script type="module" src="./wallpaper.ts"></script>
   </body>
